@@ -2,68 +2,78 @@
 <html lang="en" data-theme="friends">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Question Cards ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Question Cards</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Playfair+Display:ital,wght@0,700;1,600&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="index.css">
 <script src="index.js" defer></script>
 </head>
 <body>
-<div class="theme-flash" id="themeFlash"></div>
+<div class="flash" id="flash"></div>
 <div class="container">
   <div class="header">
-    <span class="header-icon" id="headerIcon">🎉</span>
-    <h1 id="headerTitle">Question Cards</h1>
-    <p id="headerSub">Spark real conversations ✨</p>
+    <span class="hicon" id="hicon">🎉</span>
+    <h1>Question Cards</h1>
+    <p id="hsub">Swipe to draw a question ✨</p>
   </div>
   <div class="tabs" id="tabs">
     <button class="tab-btn active" data-cat="friends">👯 Friends</button>
-    <button class="tab-btn"        data-cat="couples">💑 Couples</button>
-    <button class="tab-btn"        data-cat="married">💍 Married</button>
+    <button class="tab-btn" data-cat="couples">💑 Couples</button>
+    <button class="tab-btn" data-cat="married">💍 Married</button>
   </div>
   <div class="progress-row">
-    <div class="progress-badge" id="progressBadge">0 / 100</div>
-    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
-    <button class="reset-tiny" id="resetBtn">↺ Reset</button>
+    <div class="badge" id="badge">0 / 100</div>
+    <div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div>
+    <button class="rst-btn" id="rstBtn">↺ Reset</button>
   </div>
-  <div class="card-scene">
-    <div class="card-shadow-wrap">
-    <div class="card" id="card">
-      <div class="card-face card-front">
-        <div class="card-front-inner">
-          <div class="card-front-pattern"></div>
-          <div class="card-corner-ornament tl" id="ornTL">★</div>
-          <div class="card-corner-ornament tr" id="ornTR">★</div>
-          <div class="card-corner-ornament bl" id="ornBL">★</div>
-          <div class="card-corner-ornament br" id="ornBR">★</div>
-          <div class="card-front-logo">
-            <div class="front-big-icon" id="frontIcon">🎈</div>
-            <div class="front-cat-label" id="frontLabel">FRIENDS</div>
-            <div class="front-tap-hint">TAP TO DRAW A CARD</div>
-          </div>
-        </div>
-      </div>
-      <div class="card-face card-back">
-        <div class="card-back-inner" id="cardBackInner" data-watermark="★">
-          <div class="back-corner tl" id="bcTL">★</div>
-          <div class="back-corner tr" id="bcTR">★</div>
-          <div class="back-corner bl" id="bcBL">★</div>
-          <div class="back-corner br" id="bcBR">★</div>
-          <div class="q-category-chip" id="qChip">Friends</div>
-          <div class="q-number" id="qNumber">Question #1</div>
-          <div class="q-text" id="qText">Your question appears here...</div>
-          <div class="q-divider"></div>
-          <div class="q-emoji-reveal" id="qEmoji">✨</div>
+
+  <!-- DECK -->
+  <div class="deck no-prev" id="deck">
+    <!-- Peeking prev card -->
+    <div class="cw peek" id="peekWrap">
+      <div class="card qc">
+        <div class="qc-in" id="peekIn" data-wm="★">
+          <div class="co tl" id="pco1">★</div><div class="co tr" id="pco2">★</div>
+          <div class="co bl" id="pco3">★</div><div class="co br" id="pco4">★</div>
+          <div class="chip" id="pchip">Friends</div>
+          <div class="qnum" id="pnum">Question #1</div>
+          <div class="qtxt" id="ptxt"></div>
+          <div class="qdiv"></div>
         </div>
       </div>
     </div>
+    <!-- Current card -->
+    <div class="cw curr" id="currWrap">
+      <!-- Start face -->
+      <div class="card sc" id="startFace">
+        <div class="sc-pat"></div>
+        <div class="sc-inner"></div>
+        <div class="co tl" id="o1">★</div><div class="co tr" id="o2">★</div>
+        <div class="co bl" id="o3">★</div><div class="co br" id="o4">★</div>
+        <div class="sc-logo">
+          <div class="sc-ico" id="sico">🎈</div>
+          <div class="sc-lbl" id="slbl">FRIENDS</div>
+          <div class="sc-hint">SWIPE LEFT TO DRAW</div>
+        </div>
+      </div>
+      <!-- Question face -->
+      <div class="card qc" id="currFace" style="display:none;">
+        <div class="qc-in" id="currIn" data-wm="★">
+          <div class="co tl" id="c1">★</div><div class="co tr" id="c2">★</div>
+          <div class="co bl" id="c3">★</div><div class="co br" id="c4">★</div>
+          <div class="chip" id="cchip">Friends</div>
+          <div class="qnum" id="cnum">Question #1</div>
+          <div class="qtxt" id="ctxt"></div>
+          <div class="qdiv"></div>
+        </div>
+      </div>
     </div>
+  </div><!-- /deck -->
+
+  <div class="hint">
+    <span>← next</span><span>·</span><span>prev →</span>
   </div>
-  <div class="btn-row">
-    <button class="btn-main" id="drawBtn" style="flex:1">🎲 Draw a Question</button>
-  </div>
-  <button class="btn-secondary" id="resetBtnMain">↺ Reset All Questions</button>
 </div>
 <div class="toast" id="toast"></div>
 </body>
